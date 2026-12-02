@@ -1,0 +1,35 @@
+{
+  "name": "soksat-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Soksat software explainer videos — Remotion + React Three Fiber",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "render:problem": "remotion render src/index.ts ProblemToSolution out/problem-to-solution.mp4",
+    "render:walkthrough": "remotion render src/index.ts ProductWalkthrough out/product-walkthrough.mp4",
+    "render:all": "bun run render:problem && bun run render:walkthrough",
+    "render:solution": "remotion render src/index.ts SolutionOverview out/solutions/solution-overview.mp4",
+    "render:how": "remotion render src/index.ts HowItWorks out/solutions/how-it-works.mp4",
+    "still": "remotion still src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "lucide-react": "1.84.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

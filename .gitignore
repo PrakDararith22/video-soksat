@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# tool caches
+.cache/
+.remotion/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
