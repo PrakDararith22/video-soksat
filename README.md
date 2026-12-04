@@ -15,6 +15,7 @@ saved). Both silent. See the solution sections below.
 | Product walkthrough | `ProductWalkthrough` | 55 s (3300f) | floating browser demo: dashboard → herd table → animal detail with alert → phone alert |
 | Solution overview | `SolutionOverview` | 36 s (2160f) | slide 7: cow + collar + weigh platform → gateway → cloud → insights → phone alert + native call |
 | How it works | `HowItWorks` | 37 s (2220f) | slides 8–9: cow → LoRa gateway → platform chart → phone alert → call the vet → cow saved |
+| Software demo | `SoftwareDemo` | 60 s (3600f) | real management UI: dashboard → alerts → alert review → tasks → follow-ups → monitoring → phone |
 
 ## Commands
 
@@ -27,6 +28,7 @@ bun run render:walkthrough# out/product-walkthrough.mp4
 bun run render:all        # both, sequentially
 bun run render:solution   # 30s solution overview → out/solutions/
 bun run render:how        # 30s how-it-works journey → out/solutions/
+bun run render:demo       # 60s real-software tour → out/software-demo.mp4
 
 bun run typecheck
 ```
@@ -93,6 +95,35 @@ Re-render from `video/`: `bun run render:how`. Source:
 Verified with stills at frames 200 / 420 / 700 / 860 / 1100 / 1260 / 1320 /
 1520 / 1600 / 1700 / 1780 / 1860 / 1950 / 2100 / 2175 (`out/stills/h30-*.png`).
 
+## Software demo (60 s)
+
+`SoftwareDemo` — 1920×1080, 60fps, 60.0s (3600 frames), silent. A tour of the
+**shipped management app**, not a redrawn mock: every screen is a real 1440px
+capture taken from the running app (`~/pramanak/soksat-app/soksat-management-frontend`,
+captured under `design/DEMO2/`), staged in the shared browser chrome with a
+cursor, callouts and a chapter rail. The KH-004 thread stays coherent across
+screens: dashboard → alerts (critical filter) → alert review → tasks →
+follow-ups → monitoring → farmer's phone. Output: `out/software-demo.mp4`.
+Source: `src/solutions/SoftwareDemo.tsx`.
+
+**Beat map (60s)**
+
+| Frames | Seconds | Beat |
+|---|---|---|
+| 0–270 | 0–4.5 | intro — mark, “សុខសត្វ”, “ការបង្ហាញកម្មវិធី” |
+| 270–800 | 4.5–13.3 | 01 “ថ្ងៃនេះ” — attention band, KPIs, 7-day chart, work queue |
+| 800–1300 | 13.3–21.7 | 02 alerts — 33 open, 1 critical; open KH-004 |
+| 1300–1840 | 21.7–30.7 | 03 review — 40.3°C vs 39.5°C, device CLR-1004, acknowledge |
+| 1840–2200 | 30.7–36.7 | 04 tasks — KH-004 completed by the farmer |
+| 2200–2530 | 36.7–42.2 | 05 follow-ups — KH-004 due, owner and source alert |
+| 2530–3010 | 42.2–50.2 | 06 monitoring — temperature, activity, weight 287.2 kg |
+| 3010–3400 | 50.2–56.7 | 07 phone — the work queue and KH-004 alert on mobile |
+| 3350–3600 | 55.8–60.0 | end card — “ដឹងមុនពេលយឺតពេល”, soksat.app |
+
+Screenshots live in `public/software-demo/`. Re-capture from the app repo after
+a UI change (Playwright, 1440×900, Khmer locale), then `bun run render:demo`.
+Verified with stills at frames 430 / 950 / 1500 / 2000 / 2350 / 2750 / 3260.
+
 Single still (fast visual QA):
 
 ```bash
@@ -127,6 +158,7 @@ src/
   solutions/
     SolutionOverview.tsx   30 s slide 7 — cow + sensing stack
     HowItWorks.tsx         37 s slides 8–9 — 2D field-to-phone story
+    SoftwareDemo.tsx       60 s real-software tour (screenshots in public/)
 ```
 
 ## Non-negotiable rules (from the brief)

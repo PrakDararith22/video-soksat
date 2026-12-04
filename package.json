@@ -11,6 +11,7 @@
     "render:all": "bun run render:problem && bun run render:walkthrough",
     "render:solution": "remotion render src/index.ts SolutionOverview out/solutions/solution-overview.mp4",
     "render:how": "remotion render src/index.ts HowItWorks out/solutions/how-it-works.mp4",
+    "render:demo": "remotion render src/index.ts SoftwareDemo out/software-demo.mp4",
     "still": "remotion still src/index.ts",
     "typecheck": "tsc --noEmit"
   },

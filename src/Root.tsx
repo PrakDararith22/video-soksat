@@ -4,6 +4,7 @@ import {ProblemToSolution} from './compositions/ProblemToSolution';
 import {ProductWalkthrough} from './compositions/ProductWalkthrough';
 import {SolutionOverview} from './solutions/SolutionOverview';
 import {HowItWorks} from './solutions/HowItWorks';
+import {SoftwareDemo} from './solutions/SoftwareDemo';
 
 /**
  * Independently renderable explainers share this workspace.
@@ -44,6 +45,15 @@ export const RemotionRoot: React.FC = () => (
       id="HowItWorks"
       component={HowItWorks}
       durationInFrames={2220}
+      fps={60}
+      width={1920}
+      height={1080}
+    />
+
+    <Composition
+      id="SoftwareDemo"
+      component={SoftwareDemo}
+      durationInFrames={3600}
       fps={60}
       width={1920}
       height={1080}
